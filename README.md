@@ -16,11 +16,7 @@ Colunas da planilha (aba `editais`): titulo, quem_oferece, tipo, resumo, quem_po
 
 ## Página de artigos
 
-`artigos.html` (https://patients2python.github.io/editais/artigos.html) lê a aba `artigos` de uma planilha pública própria, "Radar de artigos - público" (id `1CR6p_tOpFpWIQZ8S7N2T4ppSa0uvUIFoZVtmFz3NLxs`, aberta a quem tem o link), com as colunas:
-
-`data_entrada | titulo_pt | titulo_original | revista | ano | tipo_estudo | achado | tema | pmid | doi | link`
-
-Cada edição semanal repete a mesma `data_entrada` (AAAA-MM-DD). A página mostra a edição mais recente e lista as 7 anteriores. Se a planilha não responder, usa a edição gravada na própria página.
+O Radar de artigos fica no repositório próprio `patients2python/artigos` (https://patients2python.github.io/artigos/). `artigos.html` aqui só redireciona para o endereço novo, para não quebrar links antigos.
 
 ## O que as páginas escondem
 
