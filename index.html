@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar de editais em saúde e dados</title>
+<meta name="description" content="Editais, chamadas, consultorias e bancos de consultores abertos em saúde pública e dados em saúde, com resumo curto, quem pode participar, prazo e link oficial. Patients2Python.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#0f0f0f,#ececea);--mute:light-dark(#55564f,#a6a7a0);--rule:light-dark(#dcdcd6,#2c2c2a);--soft:light-dark(#f3f3ee,#1a1a19);--top:#0f0f0f;--topink:#f3f3ee;--lime:#c4d84e;--limeink:#0f0f0f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--top);color:var(--topink);padding-bottom:clamp(32px,5vw,64px)}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 24px;border-bottom:1px solid #33332f;padding-bottom:14px;margin-bottom:clamp(24px,3vw,40px)}
+.mast b{font-family:Montserrat,sans-serif;font-weight:700;font-size:15px}
+.mast span{color:#b9bab2;font-size:14px}
+.lead{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.tag{display:inline-block;background:var(--lime);color:var(--limeink);font-size:13px;font-weight:600;padding:2px 9px;border-radius:3px}
+.tag.novo{background:transparent;color:inherit;border:1px solid currentColor;margin-left:6px}
+.lead h1{font-size:clamp(30px,4.4vw,50px);font-weight:700;margin:14px 0 16px}
+.lead p{margin:0 0 12px;max-width:62ch;color:#dcdcd5;font-size:17px}
+.src{font-size:14px;color:var(--mute)}
+header .src{color:#b9bab2}
+.src a{text-underline-offset:3px}
+.fig{border-top:3px solid var(--lime);padding-top:16px}
+.fig .n{font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(44px,7vw,84px);line-height:1;color:var(--lime)}
+.fig .l{color:#cfd0c8;margin:8px 0 22px;font-size:15px}
+.fig h3{font-size:15px;font-weight:600;margin-bottom:6px;color:#f3f3ee}
+.fig p{margin:0 0 4px;color:#dcdcd5;font-size:15px}
+.fig a{color:#f3f3ee;text-underline-offset:3px}
+.sec h2{font-size:clamp(24px,3vw,34px);font-weight:700;margin-bottom:6px}
+.sec .sub{color:var(--mute);margin:0 0 clamp(18px,2.5vw,30px)}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(18px,2.5vw,28px)}
+.filtros button{font:inherit;font-size:14px;font-weight:500;min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}
+.filtros button[aria-pressed=true]{background:var(--lime);color:#0f0f0f;border-color:var(--lime);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+article{border-top:1px solid var(--rule);padding:22px 0 26px}
+article h3{font-size:clamp(19px,2vw,23px);font-weight:700;margin:10px 0 6px}
+article .quem{font-size:15px;color:var(--mute);margin:0 0 10px}
+article p{margin:0 0 10px;max-width:68ch}
+article .why{background:var(--soft);padding:10px 12px;border-radius:3px;font-size:15px}
+article .why b{font-weight:600}
+.prazo{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 10px;font-size:15px}
+.prazo b{font-family:Montserrat,sans-serif;font-weight:700;font-size:17px}
+.prazo .falta{color:var(--mute)}
+.prazo .falta.perto{color:inherit;font-weight:600}
+.vazio{border-top:1px solid var(--rule);padding:22px 0;color:var(--mute)}
+.metodo{background:var(--lime);color:#0f0f0f}
+.metodo .grid article{border-top:1px solid #0f0f0f}
+.metodo .sub{color:#2a2b26}
+.metodo a{color:#0f0f0f}
+footer.band{border-top:1px solid var(--rule);color:var(--mute);font-size:14px}
+footer p{margin:0 0 8px;max-width:80ch}
+a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+@media(max-width:820px){.lead,.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="mast"><b>Radar de editais em saúde e dados</b><span id="atualizado">Atualizado toda segunda-feira</span></div>
+    <div class="lead">
+      <div>
+        <span class="tag">Oportunidades abertas</span>
+        <h1>Editais, chamadas e consultorias para quem trabalha com saúde e dados</h1>
+        <p>Fomento à pesquisa, consultorias de organismos internacionais, bancos de consultores e seleções públicas, cada um com resumo curto, quem pode participar, prazo e link para o edital oficial.</p>
+        <p class="src">Os prazos e as condições podem mudar. Confira sempre no link oficial antes de se inscrever.</p>
+      </div>
+      <div class="fig" id="resumo">
+        <div class="n" id="total">0</div>
+        <div class="l" id="total-rotulo">oportunidades abertas agora</div>
+        <div id="proximo"></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band sec" id="abertos">
+    <div class="wrap">
+      <h2>Abertos agora</h2>
+      <p class="sub">Do prazo mais próximo para o mais distante. Os que vencem saem da lista sozinhos.</p>
+      <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
+      <div class="grid" id="lista"></div>
+    </div>
+  </section>
+
+  <section class="band sec metodo" id="como-e-feito">
+    <div class="wrap">
+      <h2>Como este radar é feito</h2>
+      <p class="sub">O que entra na lista, de onde vem e como é escrito.</p>
+      <div class="grid">
+        <article>
+          <h3>O que entra</h3>
+          <p>Editais de fomento, chamadas públicas, consultorias, bancos de consultores (rosters), bolsas, seleções e chamamentos para empresas ligados a saúde pública, atenção primária, epidemiologia, economia da saúde, dados e inteligência artificial em saúde.</p>
+        </article>
+        <article>
+          <h3>Fontes</h3>
+          <p>Páginas oficiais de agências de fomento, como CNPq, Capes e fundações estaduais; Ministério da Saúde e portais do governo federal; OMS, OPAS e outras agências das Nações Unidas; e plataformas de compras e de vagas desses organismos.</p>
+        </article>
+        <article>
+          <h3>Frequência</h3>
+          <p>A lista é atualizada toda segunda-feira de manhã. A página mostra só o que ainda está aberto e esconde o que já venceu.</p>
+        </article>
+        <article>
+          <h3>Como é escrito</h3>
+          <p>Cada oportunidade tem um resumo com palavras próprias, quem pode participar, o prazo e o link para a página oficial. Valores e requisitos vêm do próprio edital.</p>
+        </article>
+        <article>
+          <h3>Quem faz</h3>
+          <p>A busca e os resumos são feitos com apoio de inteligência artificial (Claude), com curadoria da Patients2Python.</p>
+        </article>
+        <article>
+          <h3>Veja também</h3>
+          <p>O <a href="https://patients2python.github.io/noticias/">Resumo diário de saúde</a>, com as notícias de saúde pública de cada dia útil.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Seleção e resumos preparados com apoio de inteligência artificial, a partir dos editais linkados em cada item. Os resumos não substituem a leitura do edital, que é quem vale. Confira prazos, requisitos e valores na página oficial antes de se inscrever.</p>
+    <p>Patients2Python, dados em saúde.</p>
+  </div>
+</footer>
+
+<script type="application/json" id="reserva">
+[
+  {"titulo":"Chamada CNPq/MIR 23/2026, Programa Lélia Gonzalez: pesquisas sobre desigualdades étnico-raciais","quem_oferece":"CNPq e Ministério da Igualdade Racial","tipo":"Fomento","resumo":"Financia pesquisas sobre desigualdades étnico-raciais na ciência, na educação e na sociedade. Projetos com dados do SUS sobre iniquidades raciais em saúde cabem no tema.","quem_pode":"Pesquisadores e equipes de pesquisa. As exigências para coordenar o projeto estão no edital.","prazo":"2027-03-01","link":"https://www.gov.br/cnpq/pt-br/chamadas/abertas-para-submissao","data_entrada":"2026-11-23"},
+  {"titulo":"Ministério da Saúde, processo seletivo simplificado 001/2026: gestor e analista de políticas de saúde","quem_oferece":"Ministério da Saúde","tipo":"Processo seletivo","resumo":"Contrato temporário de 1 ano, com 40 horas semanais presenciais e vagas em Belo Horizonte. O cargo de gestor paga R$ 10.354,29 e o de analista de requisitos e políticas de saúde, R$ 7.647,20. Taxa de inscrição de R$ 60 e prova em 17/01/2027.","quem_pode":"Profissionais de nível superior, conforme cada cargo. Médicos podem concorrer a gestor e a analista de políticas, mas não a analista de dados.","prazo":"2026-12-14","link":"https://www.avalia.org.br/concursos/644","data_entrada":"2026-11-23"},
+  {"titulo":"OMS: banco de consultores em avaliação e monitoramento do desempenho de sistemas e serviços de saúde","quem_oferece":"Organização Mundial da Saúde (OMS)","tipo":"Banco de consultores","resumo":"Consultores que trabalham de casa, com contratos de alguns dias até 11 meses por ano, para guias e indicadores, capacitação de países e análise do desempenho de sistemas de saúde e da atenção primária, com R, Python, SQL e painéis. A banda B paga de US$ 350 a 499 por dia e a banda C, de US$ 500 a 625. Entrar no banco não garante contrato.","quem_pode":"A banda B pede de 5 a 10 anos de experiência e a banda C, mais de 10. Doutorado é desejável, não obrigatório. A inscrição é feita com o perfil Stellis em PDF, enviado por e-mail.","prazo":"2026-12-14","link":"https://www.who.int/news-room/articles-detail/call-for-applications---roster-of-consultants--who-health-system-and-services-performance-assessment-and-monitoring","data_entrada":"2026-11-30"},
+  {"titulo":"Chamada CNPq 38/2026: ciência, tecnologia e inovação para enfrentar o feminicídio e as violências de gênero contra as mulheres","quem_oferece":"CNPq","tipo":"Fomento","resumo":"R$ 3 milhões no total, até R$ 300 mil por projeto em 24 meses. Há linhas sobre fatores de risco e padrões territoriais do feminicídio e sobre soluções digitais e ferramentas preditivas de monitoramento, o que abre espaço para análises com SIM e SINAN.","quem_pode":"A coordenação exige doutorado e vínculo com instituição de ciência e tecnologia. Outros pesquisadores podem entrar como membros da equipe.","prazo":"2027-03-02","link":"https://www.gov.br/cnpq/pt-br/chamadas/todas-as-chamadas/chamadas-2026/chamada-no-38-2026/chamada-publica-cnpq-N-38-2026","data_entrada":"2026-11-30"},
+  {"titulo":"OPAS: banco de especialistas para avaliar dispositivos médicos com inteligência artificial","quem_oferece":"Organização Pan-Americana da Saúde (OPAS)","tipo":"Banco de consultores","resumo":"Banco de 2 anos, em meio período e remoto, para revisões por demanda de dispositivos médicos com IA no modelo de avaliação AMDEF da OPAS. São 12 áreas, entre elas avaliação de evidências e bioestatística, avaliação de tecnologias e economia da saúde, ciência da implementação, governança de dados e interoperabilidade. Paga cerca de US$ 258 a 314 por dia, por produto entregue. Entrar no banco não garante contrato.","quem_pode":"Pós-graduação, 7 anos de experiência (3 na área escolhida) e inglês. Espanhol é desejável.","prazo":"2026-12-24","link":"https://paho.wd5.myworkdayjobs.com/pahocareers/job/Off-Site/PAHO-Consultant---Experts-for-the-Assessment-of-AI-Enabled-Medical-Devices_Req-06204","data_entrada":"2026-12-07"},
+  {"titulo":"OPAS: consultoria em ciência da implementação, pesquisa e melhoria da qualidade (HEARTS 2.0)","quem_oferece":"Organização Pan-Americana da Saúde (OPAS)","tipo":"Consultoria","resumo":"Meio período, de 01/02 a 30/09/2027, para apoiar a implementação, a avaliação e a expansão do HEARTS 2.0, programa de hipertensão e cuidado cardiorrenometabólico na atenção primária. Inclui três oficinas de melhoria da qualidade em países, uma delas proposta para Goiânia. Paga US$ 52.500 no total, em quatro produtos.","quem_pode":"Graduação na área clínica, mestrado ou doutorado em saúde pública ou área afim, 13 anos de experiência relevante e inglês e espanhol avançados.","prazo":"2026-12-22","link":"https://paho.wd5.myworkdayjobs.com/pahocareers/job/Off-Site/PAHO-Consultant-----Implementation-Science--Research-and-Quality-Improvement--HEARTS-20-_Req-06186","data_entrada":"2026-12-07"},
+  {"titulo":"OPAS Brasil, solicitação de propostas 05/2026: governança e modernização da gestão da atenção primária","quem_oferece":"OPAS no Brasil","tipo":"Chamamento para empresas","resumo":"A OPAS quer contratar uma empresa para cooperação técnica que fortaleça a governança e modernize os processos de gestão da atenção primária à saúde. A proposta técnica e financeira vai até 15/12/2026, às 15h de Brasília. O prazo para manifestar interesse terminou em 30/11 e o de perguntas, em 04/12.","quem_pode":"Empresas (pessoa jurídica). Os requisitos estão no termo de referência, na página da UNGM.","prazo":"2026-12-15","link":"https://www.ungm.org/Public/Notice/323414","data_entrada":"2026-12-07"}
+]
+</script>
+<script>
+{
+  // Planilha de onde a página lê os editais. Para trocar de planilha, mude só estas constantes.
+  const PLANILHA_ID = '1kagDAB66cr7hXKFQjbzQ2UW76X_2BNAvGLTSKO6Etz8';
+  const PLANILHA_ABA = 'editais';
+  // Link CSV de "Publicar na web" (termina em output=csv). É o caminho principal; o PLANILHA_ID só funciona se a planilha também estiver aberta a quem tem o link.
+  const PLANILHA_CSV = '';
+  const ESPERA_MS = 6000;
+  const DIAS_NOVO = 7;
+
+  const meses = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const curta = iso => { const [a,m,d] = String(iso).split('-'); return d && m && a ? `${d}/${m}/${a}` : esc(iso); };
+  const dia = iso => { const [a,m,d] = String(iso).split('-').map(Number); return a && m && d ? `${d} de ${meses[m-1]} de ${a}` : esc(iso); };
+  const link = u => /^https:\/\//.test(String(u).trim()) ? esc(String(u).trim()) : '#';
+
+  // Aceita 2026-12-12, 12/12/2026 e o formato Date(2026,11,12) da planilha.
+  const isoData = v => {
+    const s = String(v ?? '').trim();
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (m) return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+    m = s.match(/^Date\((\d+),(\d+),(\d+)/);
+    if (m) return `${m[1]}-${String(+m[2] + 1).padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+    return '';
+  };
+
+  // Data de hoje no horário de Brasília, em AAAA-MM-DD.
+  const hoje = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date());
+  const diasAte = iso => Math.round((Date.parse(iso + 'T00:00:00Z') - Date.parse(hoje + 'T00:00:00Z')) / 86400000);
+  const falta = iso => {
+    const n = diasAte(iso);
+    if (n === 0) return 'termina hoje';
+    if (n === 1) return 'termina amanhã';
+    return `faltam ${n} dias`;
+  };
+
+  const deGviz = txt => {
+    const ini = txt.indexOf('{'), fim = txt.lastIndexOf('}');
+    const r = JSON.parse(txt.slice(ini, fim + 1));
+    if (r.status === 'error' || !r.table) throw new Error('planilha indisponível');
+    const val = c => {
+      if (!c) return '';
+      if (typeof c.v === 'string' && /^Date\(/.test(c.v)) return c.v;
+      return c.v ?? c.f ?? '';
+    };
+    let nomes = r.table.cols.map(c => String(c.label || '').trim());
+    let linhas = r.table.rows.map(l => (l.c || []).map(val));
+    if (!nomes.includes('titulo') && linhas.length) { nomes = linhas[0].map(String); linhas = linhas.slice(1); }
+    return linhas.map(l => Object.fromEntries(nomes.map((n, i) => [n, l[i] ?? ''])));
+  };
+
+  const deCsv = txt => {
+    const linhas = []; let linha = [], campo = '', aspas = false;
+    for (let i = 0; i < txt.length; i++) {
+      const c = txt[i];
+      if (aspas) {
+        if (c === '"' && txt[i + 1] === '"') { campo += '"'; i++; }
+        else if (c === '"') aspas = false;
+        else campo += c;
+      } else if (c === '"') aspas = true;
+      else if (c === ',') { linha.push(campo); campo = ''; }
+      else if (c === '\n' || c === '\r') {
+        if (c === '\r' && txt[i + 1] === '\n') i++;
+        linha.push(campo); linhas.push(linha); linha = []; campo = '';
+      } else campo += c;
+    }
+    if (campo || linha.length) { linha.push(campo); linhas.push(linha); }
+    const [nomes = [], ...resto] = linhas;
+    return resto.map(l => Object.fromEntries(nomes.map((n, i) => [n.trim(), l[i] ?? ''])));
+  };
+
+  // Limpa as linhas, tira repetidos pelo link e esconde o que já venceu.
+  const preparar = linhas => {
+    const vistos = new Set();
+    return linhas.map(l => ({
+      titulo: String(l.titulo ?? '').trim(), quem_oferece: String(l.quem_oferece ?? '').trim(),
+      tipo: String(l.tipo ?? '').trim() || 'Outros', resumo: String(l.resumo ?? '').trim(),
+      quem_pode: String(l.quem_pode ?? '').trim(), prazo: isoData(l.prazo),
+      link: String(l.link ?? '').trim(), entrada: isoData(l.data_entrada)
+    }))
+    .filter(e => e.titulo && /^https:\/\//.test(e.link))
+    .filter(e => { const k = e.link.toLowerCase(); if (vistos.has(k)) return false; vistos.add(k); return true; })
+    .filter(e => !e.prazo || e.prazo >= hoje)
+    .sort((a, b) => (a.prazo || '9999-12-31').localeCompare(b.prazo || '9999-12-31') || a.titulo.localeCompare(b.titulo, 'pt-BR'));
+  };
+
+  const buscar = async (url, ler) => {
+    const ctl = new AbortController();
+    const t = setTimeout(() => ctl.abort(), ESPERA_MS);
+    try {
+      const r = await fetch(url, {signal: ctl.signal, cache: 'no-store'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return preparar(ler(await r.text()));
+    } finally { clearTimeout(t); }
+  };
+
+  let todos = [], filtro = '';
+
+  const cartao = e => {
+    const novo = e.entrada && diasAte(e.entrada) > -DIAS_NOVO ? '<span class="tag novo">Novo</span>' : '';
+    const prazo = e.prazo
+      ? `<p class="prazo"><span>Prazo</span> <b>${curta(e.prazo)}</b> <span class="falta${diasAte(e.prazo) <= 7 ? ' perto' : ''}">${falta(e.prazo)}</span></p>`
+      : '<p class="prazo"><span>Prazo</span> <b>sem data fixa</b> <span class="falta">confira no link</span></p>';
+    return `
+      <article>
+        <span class="tag">${esc(e.tipo)}</span>${novo}
+        <h3>${esc(e.titulo)}</h3>
+        ${e.quem_oferece ? `<p class="quem">${esc(e.quem_oferece)}</p>` : ''}
+        ${prazo}
+        <p>${esc(e.resumo)}</p>
+        ${e.quem_pode ? `<p class="why"><b>Quem pode participar.</b> ${esc(e.quem_pode)}</p>` : ''}
+        <p class="src"><a href="${link(e.link)}" rel="noopener">Ver o edital oficial</a></p>
+      </article>`;
+  };
+
+  const desenharLista = () => {
+    const lista = filtro ? todos.filter(e => e.tipo === filtro) : todos;
+    document.getElementById('lista').innerHTML = lista.length
+      ? lista.map(cartao).join('')
+      : '<p class="vazio">Nenhuma oportunidade aberta neste momento. A lista é atualizada toda segunda-feira.</p>';
+    document.querySelectorAll('#filtros button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tipo === filtro)));
+  };
+
+  const desenhar = eds => {
+    todos = eds;
+    document.getElementById('total').textContent = String(eds.length);
+    document.getElementById('total-rotulo').textContent = eds.length === 1 ? 'oportunidade aberta agora' : 'oportunidades abertas agora';
+    const prox = eds.find(e => e.prazo);
+    document.getElementById('proximo').innerHTML = prox
+      ? `<h3>Próximo prazo: ${dia(prox.prazo)}</h3><p><a href="#abertos">${esc(prox.titulo)}</a></p>`
+      : '';
+    const ultima = eds.map(e => e.entrada).filter(Boolean).sort().pop();
+    if (ultima) document.getElementById('atualizado').textContent = 'Última inclusão em ' + dia(ultima);
+    const tipos = [...new Set(eds.map(e => e.tipo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    if (filtro && !tipos.includes(filtro)) filtro = '';
+    const f = document.getElementById('filtros');
+    f.innerHTML = tipos.length > 1
+      ? [['', 'Todos'], ...tipos.map(t => [t, t])].map(([v, r]) => `<button type="button" data-tipo="${esc(v)}" aria-pressed="false">${esc(r)}</button>`).join('')
+      : '';
+    desenharLista();
+  };
+
+  document.getElementById('filtros').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    filtro = b.dataset.tipo || '';
+    desenharLista();
+  });
+
+  // Reserva: os editais gravados nesta página, usados se a planilha não responder.
+  let reserva = [];
+  try { reserva = preparar(JSON.parse(document.getElementById('reserva').textContent)); } catch (e) { reserva = []; }
+
+  (async () => {
+    const caminhos = [];
+    if (PLANILHA_CSV) caminhos.push([PLANILHA_CSV, deCsv]);
+    if (PLANILHA_ID) caminhos.push([`https://docs.google.com/spreadsheets/d/${PLANILHA_ID}/gviz/tq?tqx=out:json&headers=1&sheet=${encodeURIComponent(PLANILHA_ABA)}`, deGviz]);
+    for (const [url, ler] of caminhos) {
+      try {
+        const eds = await buscar(url, ler);
+        if (eds.length) { desenhar(eds); return; }
+      } catch (e) { /* tenta o próximo caminho */ }
+    }
+    desenhar(reserva);
+  })();
+}
+</script>
+</body>
+</html>
