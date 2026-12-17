@@ -82,30 +82,109 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--lime);outline-offse
 .agenda span{color:var(--mute)}
 .agenda a{text-underline-offset:3px}
 article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-bottom:clamp(28px,4vw,48px)}
+.intro h1{font-size:clamp(28px,3.6vw,44px);font-weight:700;margin:14px 0 14px}
+.intro .apres{color:#dcdcd5;font-size:17px;margin:0 0 20px;max-width:56ch}
+.cont{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cont div{border:1px solid #33332f;border-radius:6px;padding:12px 14px}
+.cont b{display:block;font-family:Montserrat,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1;color:var(--lime)}
+.cont span{display:block;margin-top:6px;color:#cfd0c8;font-size:14px;line-height:1.3}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:16px;font-size:14px;color:#cfd0c8}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.radar{margin:0;width:100%;max-width:440px;justify-self:center}
+.radar svg{display:block;width:100%;height:auto}
+.radar figcaption{font-size:13px;color:#b9bab2;margin-top:6px;text-align:center}
+.radar .anel{fill:none;stroke:#f3f3ee;stroke-opacity:.16;stroke-dasharray:3 5}
+.radar .borda{fill:#161615;stroke:#f3f3ee;stroke-opacity:.28}
+.radar .eixo{stroke:#f3f3ee;stroke-opacity:.12}
+.radar text{fill:#cfd0c8;font:11px Inter,system-ui,sans-serif;paint-order:stroke;stroke:#161615;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+.radar .p{fill:#8a8b83;stroke:#0f0f0f;stroke-width:1.5}
+.radar .p.hoje{fill:var(--lime)}
+.radar .p.sem{fill:#161615;stroke:#cfd0c8;stroke-width:1.5}
+.radar .p.sem.hoje{stroke:var(--lime)}
+.radar a{cursor:pointer}
+.radar a:hover .p,.radar a:focus .p{stroke:#fff;stroke-width:2.5}
+.radar a:focus{outline:none}
+.varredura{transform-origin:200px 200px;animation:gira 10s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.varredura{display:none}}
+.sep{color:#b9bab2;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;border-top:1px solid #33332f;padding-top:14px;margin-bottom:6px}
+.lead h2{font-size:clamp(24px,3vw,36px);font-weight:700;margin:14px 0 12px}
+.lead .quem{color:#cfd0c8;margin:0 0 10px}
+.lead .agenda span{color:#b9bab2}
+.panorama{background:var(--soft)}
+.paineis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.paineis h3{font-size:16px;font-weight:700;margin-bottom:10px}
+.paineis .nota{font-size:13px;color:var(--mute);margin:8px 0 0}
+.barras{list-style:none;margin:0;padding:0}
+.barra{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 2em;gap:10px;align-items:center;width:100%;min-height:36px;padding:4px 6px;margin:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.barra .rot{font-size:14px;font-weight:400;color:inherit;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilho{height:12px;background:var(--rule);border-radius:2px;overflow:hidden}
+.trilho i{display:block;height:100%;background:var(--ink)}
+.barra b,.dia b{font-size:14px;font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.barra:hover,.dia:hover{background:var(--rule)}
+.barra[aria-pressed=true],.dia[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink)}
+.barra[aria-pressed=true] .trilho i,.dia[aria-pressed=true] .col i{background:var(--lime);box-shadow:inset 0 0 0 1px var(--ink)}
+.dias{display:flex;align-items:stretch;gap:4px;height:190px}
+.dia{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;margin:0;border:0;border-radius:3px;background:none;color:inherit;font:inherit;cursor:pointer}
+.dia .col{flex:1;width:100%;max-width:34px;display:flex;align-items:flex-end}
+.dia .col i{display:block;width:100%;min-height:3px;background:var(--ink);border-radius:2px 2px 0 0}
+.dia .d{font-size:12px;color:var(--mute);line-height:1.25;text-align:center}
+.chip{font:inherit;font-size:14px;min-height:36px;padding:5px 12px;border:1px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip span{color:var(--mute);margin-left:4px}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip[aria-pressed=true] span{color:inherit;opacity:.75}
+article.realce{background:var(--soft);box-shadow:-12px 0 0 var(--soft),12px 0 0 var(--soft);transition:background .4s}
+[hidden]{display:none!important}
+@media(max-width:820px){.intro,.paineis{grid-template-columns:minmax(0,1fr)}}
+.contagem .chip{text-decoration:none;font-size:13px;min-height:32px;padding:4px 12px;border:1px solid var(--ink);border-radius:999px}
 </style>
 </head>
 <body>
 <header class="band">
   <div class="wrap">
     <div class="mast"><b>Radar de editais em saúde e dados</b><span id="atualizado">Atualizado toda segunda-feira</span></div>
-    <div class="lead">
+    <div class="intro">
       <div>
         <span class="tag">Oportunidades abertas</span>
         <h1>Editais, chamadas e consultorias para quem trabalha com saúde e dados</h1>
-        <p>Fomento à pesquisa, consultorias de organismos internacionais, bancos de consultores e seleções públicas, cada um com resumo curto, quem pode participar, prazo e link para o edital oficial.</p>
-        <p class="src">Os prazos e as condições podem mudar. Confira sempre no link oficial antes de se inscrever.</p>
+        <p class="apres">Fomento à pesquisa, consultorias de organismos internacionais, bancos de consultores e seleções públicas, cada um com resumo curto, quem pode participar, prazo e link para o edital oficial.</p>
+        <div class="cont" id="contadores">
+          <div><b>-</b><span>oportunidades abertas agora</span></div>
+          <div><b>-</b><span>fecham em até 7 dias</span></div>
+          <div><b>-</b><span>fecham em até 30 dias</span></div>
+          <div><b>-</b><span>entraram nos últimos 7 dias</span></div>
+        </div>
+        <div class="leg">
+          <span><i style="background:var(--lime)"></i>Entrou nos últimos 7 dias</span>
+          <span><i style="background:#8a8b83"></i>Entrou antes</span>
+          <span><i style="background:transparent;border:2px solid #cfd0c8;box-sizing:border-box"></i>Ponto vazado: sem data fixa</span>
+        </div>
       </div>
-      <div class="fig" id="resumo">
-        <div class="n" id="total">&nbsp;</div>
-        <div class="l" id="total-rotulo">carregando as oportunidades abertas</div>
-        <div class="urg" id="urgencia"></div>
-        <div id="proximo"></div>
-      </div>
+      <figure class="radar">
+        <svg id="radar" viewBox="0 0 400 400" role="group" aria-label="Radar de editais: cada ponto é uma oportunidade aberta; quanto mais perto do centro, mais perto do prazo"></svg>
+        <figcaption>Cada ponto é uma oportunidade, agrupada por tipo. Quanto mais perto do centro, mais perto do prazo. O ponto maior é o próximo prazo. Toque num ponto para ver a oportunidade.</figcaption>
+      </figure>
     </div>
+    <div class="sep" id="sep-lead">Próximo prazo</div>
+    <div class="lead" id="lead"></div>
+    <p class="src">Os prazos e as condições podem mudar. Confira sempre no link oficial antes de se inscrever.</p>
   </div>
 </header>
 
 <main>
+  <section class="band sec panorama" id="panorama">
+    <div class="wrap">
+      <h2>Panorama</h2>
+      <p class="sub" id="pan-sub">Números das oportunidades abertas agora. Toque numa barra para ver só aquelas.</p>
+      <div class="paineis">
+        <div><h3>Por tipo</h3><ul class="barras" id="pan-tipo"></ul></div>
+        <div><h3>Por quem oferece</h3><ul class="barras" id="pan-org"></ul><p class="nota" id="pan-org-nota"></p></div>
+        <div><h3>Prazos por mês</h3><div class="dias" id="pan-mes"></div></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band sec" id="abertos">
     <div class="wrap">
       <h2>Abertos agora</h2>
@@ -118,7 +197,7 @@ article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
       <div class="filtros" id="filtros" role="group" aria-label="Filtrar por tipo"></div>
       <p class="rot" id="meses-rot" hidden>Prazo em</p>
       <div class="filtros meses" id="meses" role="group" aria-label="Filtrar pelo mês do prazo"></div>
-      <p class="contagem" aria-live="polite"><span id="contagem"></span><button type="button" id="limpar" hidden>Limpar filtros</button></p>
+      <p class="contagem" aria-live="polite"><span id="contagem"></span><button type="button" class="chip" id="tira-org" aria-pressed="true" title="Tirar o filtro de quem oferece" hidden></button><button type="button" id="limpar" hidden>Limpar filtros</button></p>
       <div class="grid" id="lista"></div>
     </div>
   </section>
@@ -145,12 +224,16 @@ article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
           <p>Cada oportunidade tem um resumo com palavras próprias, quem pode participar, o prazo e o link para a página oficial. Valores e requisitos vêm do próprio edital.</p>
         </article>
         <article>
+          <h3>Como ler</h3>
+          <p>No radar do topo, cada ponto é uma oportunidade aberta. Quanto mais perto do centro, mais perto do prazo; as que não têm data fixa ficam no anel de fora, com o ponto vazado. Os pontos verdes entraram nos últimos 7 dias. O Panorama mostra quantas há por tipo, por quem oferece e por mês do prazo, e cada barra filtra a lista.</p>
+        </article>
+        <article>
           <h3>Quem faz</h3>
           <p>A busca e os resumos são feitos com apoio de inteligência artificial (Claude), com curadoria da Patients2Python.</p>
         </article>
         <article>
           <h3>Veja também</h3>
-          <p>O <a href="vagas.html">Radar de vagas</a>, com vagas em saúde pública, dados e inteligência artificial em saúde, no Brasil e no exterior. O <a href="https://patients2python.github.io/noticias/">Resumo diário de saúde</a>, com as notícias de saúde pública de cada dia útil. E o <a href="https://patients2python.github.io/artigos/">Radar de artigos</a>, com artigos científicos novos sobre atenção primária, toda segunda-feira.</p>
+          <p>O <a href="https://patients2python.github.io/vagas/">Radar de vagas</a>, com vagas em saúde pública, dados e inteligência artificial em saúde, no Brasil e no exterior. O <a href="https://patients2python.github.io/noticias/">Resumo diário de saúde</a>, com as notícias de saúde pública de cada dia útil. E o <a href="https://patients2python.github.io/artigos/">Radar de artigos</a>, com artigos científicos novos sobre atenção primária, toda segunda-feira.</p>
         </article>
       </div>
     </div>
@@ -290,13 +373,21 @@ article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
     } finally { clearTimeout(t); }
   };
 
-  let todos = [], filtro = '', mes = '', busca = '', ordem = 'prazo';
+  const $ = id => document.getElementById(id);
+  const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  let todos = [];
+  const estado = {tipo: '', mes: '', org: '', q: '', ordem: 'prazo'};
 
   const mesesCurtos = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
   const rotMes = k => k === 'sem' ? 'Sem data fixa' : `${mesesCurtos[+k.slice(5,7) - 1]} ${k.slice(0,4)}`;
+  const mesDe = e => e.prazo ? e.prazo.slice(0, 7) : 'sem';
+  const ordemMes = (a, b) => a === 'sem' ? 1 : b === 'sem' ? -1 : a.localeCompare(b);
   const semAcento = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const compacta = iso => iso.replace(/-/g, '');
   const diaSeguinte = iso => new Date(Date.parse(iso + 'T12:00:00Z') + 86400000).toISOString().slice(0, 10);
+  const ehNovo = e => Boolean(e.entrada) && diasAte(e.entrada) > -DIAS_NOVO;
+  const orgDe = e => e.quem_oferece || 'Não informado';
+  const suave = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 
   // Link do Google Agenda: evento de dia inteiro no dia do prazo.
   const linkGoogle = e => 'https://calendar.google.com/calendar/render?' + new URLSearchParams({
@@ -317,16 +408,17 @@ article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
       'END:VEVENT', 'END:VCALENDAR'].map(l => (l.match(/.{1,72}/gu) || ['']).join('\r\n ')).join('\r\n');
   };
 
+  const agenda = e => e.prazo
+    ? `<p class="agenda"><span>Pôr o prazo na agenda:</span> <a href="${esc(linkGoogle(e))}" target="_blank" rel="noopener">Google Agenda</a> <a href="#" data-ics="${esc(e.link)}">Outlook ou Apple (.ics)</a></p>`
+    : '';
+
   const cartao = e => {
-    const novo = e.entrada && diasAte(e.entrada) > -DIAS_NOVO ? '<span class="tag novo">Novo</span>' : '';
+    const novo = ehNovo(e) ? '<span class="tag novo">Novo</span>' : '';
     const prazo = e.prazo
       ? `<p class="prazo"><span>Prazo</span> <b>${curta(e.prazo)}</b> <span class="falta${diasAte(e.prazo) <= 7 ? ' perto' : ''}">${falta(e.prazo)}</span></p>`
       : '<p class="prazo"><span>Prazo</span> <b>sem data fixa</b> <span class="falta">confira no link</span></p>';
-    const agenda = e.prazo
-      ? `<p class="agenda"><span>Pôr o prazo na agenda:</span> <a href="${esc(linkGoogle(e))}" target="_blank" rel="noopener">Google Agenda</a> <a href="#" data-ics="${esc(e.link)}">Outlook ou Apple (.ics)</a></p>`
-      : '';
     return `
-      <article${e.prazo && diasAte(e.prazo) <= 7 ? ' class="urgente"' : ''}>
+      <article id="${esc(e.id)}"${e.prazo && diasAte(e.prazo) <= 7 ? ' class="urgente"' : ''}>
         <span class="tag">${esc(e.tipo)}</span>${novo}
         <h3>${esc(e.titulo)}</h3>
         ${e.quem_oferece ? `<p class="quem">${esc(e.quem_oferece)}</p>` : ''}
@@ -334,78 +426,230 @@ article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
         <p>${esc(e.resumo)}</p>
         ${e.quem_pode ? `<p class="why"><b>Quem pode participar.</b> ${esc(e.quem_pode)}</p>` : ''}
         <p class="src"><a href="${link(e.link)}" rel="noopener">Ver o edital oficial</a></p>
-        ${agenda}
+        ${agenda(e)}
       </article>`;
   };
 
+  const contar = (lista, f) => {
+    const m = new Map();
+    for (const x of lista) { const k = f(x); m.set(k, (m.get(k) || 0) + 1); }
+    return [...m].sort((a, b) => b[1] - a[1] || String(a[0]).localeCompare(String(b[0]), 'pt-BR'));
+  };
+
+  const filtrar = () => {
+    const termos = semAcento(estado.q).split(/\s+/).filter(Boolean);
+    let lista = todos.filter(e => (!estado.tipo || e.tipo === estado.tipo)
+      && (!estado.mes || mesDe(e) === estado.mes)
+      && (!estado.org || orgDe(e) === estado.org)
+      && termos.every(t => e.busca.includes(t)));
+    if (estado.ordem === 'recentes') lista = [...lista].sort((a, b) => (b.entrada || '').localeCompare(a.entrada || '') || (a.prazo || '9999').localeCompare(b.prazo || '9999'));
+    return {lista, filtrando: Boolean(estado.tipo || estado.mes || estado.org || termos.length)};
+  };
+
+  // Contadores do topo.
+  const desenharContadores = () => {
+    const em7 = todos.filter(e => e.prazo && diasAte(e.prazo) <= 7).length;
+    const em30 = todos.filter(e => e.prazo && diasAte(e.prazo) <= 30).length;
+    const novos = todos.filter(ehNovo).length;
+    const c = [
+      [todos.length, todos.length === 1 ? 'oportunidade aberta agora' : 'oportunidades abertas agora'],
+      [em7, em7 === 1 ? 'fecha em até 7 dias' : 'fecham em até 7 dias'],
+      [em30, em30 === 1 ? 'fecha em até 30 dias' : 'fecham em até 30 dias'],
+      [novos, novos === 1 ? 'entrou nos últimos 7 dias' : 'entraram nos últimos 7 dias']
+    ];
+    $('contadores').innerHTML = c.map(([n, r]) => `<div><b>${n}</b><span>${esc(r)}</span></div>`).join('');
+  };
+
+  // Radar: o centro é hoje; a distância é quanto falta para o prazo; o ângulo agrupa por tipo.
+  // Quem não tem prazo fica no anel de fora, com o ponto vazado.
+  const desenharRadar = () => {
+    const C = 200, R = 178, R0 = 16, RMAX = R - 22, DMAX = 90, RSEM = R - 9;
+    const raio = d => R0 + (RMAX - R0) * Math.min(1, Math.sqrt(Math.max(0, d) / DMAX));
+    const prox = todos.find(e => e.prazo);
+    const itens = todos.slice().sort((a, b) => a.tipo.localeCompare(b.tipo, 'pt-BR') || (a.prazo || '9999').localeCompare(b.prazo || '9999'));
+    const n = itens.length;
+    const ang = Math.PI / 180, a0 = -60 * ang, a1 = a0 + 34 * ang;
+    let rotulos = '';
+    let s = `<circle class="borda" cx="${C}" cy="${C}" r="${R}"/>
+      <line class="eixo" x1="${C - R}" y1="${C}" x2="${C + R}" y2="${C}"/><line class="eixo" x1="${C}" y1="${C - R}" x2="${C}" y2="${C + R}"/>`;
+    for (const [d, rot] of [[7, '7 dias'], [30, '30 dias'], [DMAX, '90 dias ou mais']]) {
+      const r = raio(d);
+      s += `<circle class="anel" cx="${C}" cy="${C}" r="${r.toFixed(1)}"/>`;
+      rotulos += `<text x="${C + 4}" y="${(C - r - 3).toFixed(1)}">${rot}</text>`;
+    }
+    rotulos += `<text x="${C + 4}" y="${(C + RSEM + 4).toFixed(1)}">sem data fixa</text>`;
+    s += `<g class="varredura"><path d="M${C} ${C} L${(C + R * Math.cos(a0)).toFixed(1)} ${(C + R * Math.sin(a0)).toFixed(1)} A${R} ${R} 0 0 1 ${(C + R * Math.cos(a1)).toFixed(1)} ${(C + R * Math.sin(a1)).toFixed(1)} Z" fill="#c4d84e" fill-opacity=".10"/><line x1="${C}" y1="${C}" x2="${(C + R * Math.cos(a1)).toFixed(1)}" y2="${(C + R * Math.sin(a1)).toFixed(1)}" stroke="#c4d84e" stroke-opacity=".55"/></g>`;
+    // Os que entraram antes primeiro, para os novos ficarem por cima.
+    const pontos = itens.map((x, i) => {
+      const a = -Math.PI / 2 + (i + 0.5) / n * 2 * Math.PI;
+      const r = x.prazo ? raio(diasAte(x.prazo)) : RSEM;
+      return {x, cx: C + r * Math.cos(a), cy: C + r * Math.sin(a)};
+    }).sort((p, q) => Number(ehNovo(p.x)) - Number(ehNovo(q.x)));
+    for (const {x, cx, cy} of pontos) {
+      const quando = x.prazo ? `prazo ${curta(x.prazo)}, ${falta(x.prazo)}` : 'sem data fixa';
+      const cls = 'p' + (ehNovo(x) ? ' hoje' : '') + (x.prazo ? '' : ' sem');
+      s += `<a href="#${esc(x.id)}" class="ponto" data-id="${esc(x.id)}"><title>${esc(x.tipo)}: ${esc(x.titulo)} (${quando})</title><circle class="${cls}" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${x === prox ? 8 : 5.5}"/></a>`;
+    }
+    s += `<circle cx="${C}" cy="${C}" r="3.5" fill="#c4d84e"/>${rotulos}`;
+    $('radar').innerHTML = s;
+  };
+
+  // Destaque do topo: a oportunidade com o prazo mais próximo.
+  const desenharLead = () => {
+    const prox = todos.find(e => e.prazo);
+    $('sep-lead').hidden = $('lead').hidden = !prox;
+    if (!prox) return;
+    const n = diasAte(prox.prazo);
+    $('lead').innerHTML = `
+      <div>
+        <span class="tag">${esc(prox.tipo)}</span>${ehNovo(prox) ? '<span class="tag novo">Novo</span>' : ''}
+        <h2>${esc(prox.titulo)}</h2>
+        ${prox.quem_oferece ? `<p class="quem">${esc(prox.quem_oferece)}</p>` : ''}
+        <p>${esc(prox.resumo)}</p>
+        <p class="src"><a href="${link(prox.link)}" rel="noopener">Ver o edital oficial</a></p>
+      </div>
+      <div class="fig">
+        <div class="n">${n === 0 ? 'Hoje' : n}</div>
+        <div class="l">${n === 0 ? 'é o último dia' : n === 1 ? 'dia até o prazo' : 'dias até o prazo'}, ${dia(prox.prazo)}</div>
+        ${prox.quem_pode ? `<h3>Quem pode participar</h3><p>${esc(prox.quem_pode)}</p>` : ''}
+        ${agenda(prox)}
+      </div>`;
+  };
+
+  const barrasH = (alvo, notaId, pares, tipo, ativo, max = 8) => {
+    const topo = Math.max(1, ...pares.map(p => p[1]));
+    $(alvo).innerHTML = pares.slice(0, max).map(([nome, v]) => `
+      <li><button type="button" class="barra" data-${tipo}="${esc(nome)}" aria-pressed="${nome === ativo}" title="${esc(nome)}: ${pl(v, 'oportunidade', 'oportunidades')}">
+        <span class="rot">${esc(nome)}</span><span class="trilho"><i style="width:${(v / topo * 100).toFixed(1)}%"></i></span><b>${v}</b>
+      </button></li>`).join('');
+    const resto = pares.length - max;
+    if (notaId) $(notaId).textContent = resto > 0 ? `E mais ${pl(resto, 'outro', 'outros')} com menos oportunidades. Use a busca abaixo para achar.` : '';
+  };
+
+  // Panorama: números das oportunidades abertas. Tocar numa barra filtra a lista.
+  const desenharPanorama = () => {
+    $('pan-sub').textContent = `Números das ${pl(todos.length, 'oportunidade aberta', 'oportunidades abertas')} agora. Toque numa barra para ver só aquelas.`;
+    barrasH('pan-tipo', '', contar(todos, e => e.tipo), 'tipo', estado.tipo, 12);
+    barrasH('pan-org', 'pan-org-nota', contar(todos, orgDe), 'org', estado.org);
+    const porMes = contar(todos, mesDe).sort((a, b) => ordemMes(a[0], b[0]));
+    const topo = Math.max(1, ...porMes.map(p => p[1]));
+    $('pan-mes').innerHTML = porMes.map(([k, v]) => `
+      <button type="button" class="dia" data-mes="${esc(k)}" aria-pressed="${estado.mes === k}" title="${esc(rotMes(k))}: ${pl(v, 'oportunidade', 'oportunidades')}">
+        <b>${v}</b><span class="col"><i style="height:${(v / topo * 100).toFixed(1)}%"></i></span><span class="d">${k === 'sem' ? 'sem<br>data' : `${mesesCurtos[+k.slice(5,7) - 1]}<br>${k.slice(0,4)}`}</span>
+      </button>`).join('');
+  };
+
+  const gravarUrl = () => {
+    const p = new URLSearchParams();
+    if (estado.tipo) p.set('tipo', estado.tipo);
+    if (estado.mes) p.set('mes', estado.mes);
+    if (estado.org) p.set('quem', estado.org);
+    if (estado.q.trim()) p.set('busca', estado.q.trim());
+    if (estado.ordem !== 'prazo') p.set('ordem', estado.ordem);
+    const q = p.toString();
+    try { history.replaceState(null, '', (q ? '?' + q : location.pathname) + location.hash); } catch (e) { /* sem histórico */ }
+  };
+  const lerUrl = () => {
+    const p = new URLSearchParams(location.search);
+    estado.tipo = p.get('tipo') || '';
+    estado.mes = p.get('mes') || '';
+    estado.org = p.get('quem') || '';
+    estado.q = p.get('busca') || '';
+    estado.ordem = p.get('ordem') === 'recentes' ? 'recentes' : 'prazo';
+  };
+
   const desenharLista = () => {
-    const termos = semAcento(busca).split(/\s+/).filter(Boolean);
-    let lista = todos.filter(e => (!filtro || e.tipo === filtro)
-      && (!mes || (e.prazo ? e.prazo.slice(0, 7) : 'sem') === mes)
-      && termos.every(t => semAcento([e.titulo, e.quem_oferece, e.tipo, e.resumo, e.quem_pode].join(' ')).includes(t)));
-    if (ordem === 'recentes') lista = [...lista].sort((a, b) => (b.entrada || '').localeCompare(a.entrada || '') || (a.prazo || '9999').localeCompare(b.prazo || '9999'));
-    const filtrando = Boolean(filtro || mes || termos.length);
-    document.getElementById('lista').innerHTML = lista.length
+    const {lista, filtrando} = filtrar();
+    $('lista').innerHTML = lista.length
       ? lista.map(cartao).join('')
       : filtrando
         ? '<p class="vazio">Nenhuma oportunidade com esses filtros. Tente outra palavra ou limpe os filtros.</p>'
         : '<p class="vazio">Nenhuma oportunidade aberta neste momento. A lista é atualizada toda segunda-feira.</p>';
     const n = lista.length;
-    document.getElementById('contagem').textContent = filtrando
-      ? `Mostrando ${n} de ${todos.length} ${todos.length === 1 ? 'oportunidade' : 'oportunidades'}`
-      : `${n} ${n === 1 ? 'oportunidade aberta' : 'oportunidades abertas'}`;
-    document.getElementById('limpar').hidden = !filtrando;
-    document.querySelectorAll('#filtros button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tipo === filtro)));
-    document.querySelectorAll('#meses button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mes === mes)));
+    $('contagem').textContent = filtrando
+      ? `Mostrando ${n} de ${pl(todos.length, 'oportunidade', 'oportunidades')}`
+      : pl(n, 'oportunidade aberta', 'oportunidades abertas');
+    $('tira-org').hidden = !estado.org;
+    $('tira-org').innerHTML = `Quem oferece: ${esc(estado.org)}<span>×</span>`;
+    $('limpar').hidden = !filtrando;
+    $('busca').value = estado.q;
+    $('ordem').value = estado.ordem;
+    document.querySelectorAll('#filtros button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.tipo === estado.tipo)));
+    document.querySelectorAll('#meses button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mes === estado.mes)));
+    desenharPanorama();
+    gravarUrl();
   };
 
   const desenhar = eds => {
-    todos = eds;
-    document.getElementById('total').textContent = String(eds.length);
-    document.getElementById('total-rotulo').textContent = eds.length === 1 ? 'oportunidade aberta agora' : 'oportunidades abertas agora';
-    const em7 = eds.filter(e => e.prazo && diasAte(e.prazo) <= 7).length;
-    const em30 = eds.filter(e => e.prazo && diasAte(e.prazo) <= 30).length;
-    document.getElementById('urgencia').innerHTML = eds.length
-      ? `<div><b>${em7}</b> ${em7 === 1 ? 'fecha' : 'fecham'} em até 7 dias</div><div><b>${em30}</b> em até 30 dias</div>`
-      : '';
-    const prox = eds.find(e => e.prazo);
-    document.getElementById('proximo').innerHTML = prox
-      ? `<h3>Próximo prazo: ${dia(prox.prazo)}</h3><p><a href="#abertos">${esc(prox.titulo)}</a></p>`
-      : '';
-    const ultima = eds.map(e => e.entrada).filter(Boolean).sort().pop();
-    if (ultima) document.getElementById('atualizado').textContent = 'Última inclusão em ' + dia(ultima);
-    const tipos = [...new Set(eds.map(e => e.tipo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
-    if (filtro && !tipos.includes(filtro)) filtro = '';
-    const f = document.getElementById('filtros');
-    f.innerHTML = tipos.length > 1
+    todos = eds.map((e, i) => ({...e, id: 'op-' + (i + 1), busca: semAcento([e.titulo, e.quem_oferece, e.tipo, e.resumo, e.quem_pode].join(' '))}));
+    const ultima = todos.map(e => e.entrada).filter(Boolean).sort().pop();
+    if (ultima) $('atualizado').textContent = 'Última inclusão em ' + dia(ultima);
+    const tipos = [...new Set(todos.map(e => e.tipo))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    if (estado.tipo && !tipos.includes(estado.tipo)) estado.tipo = '';
+    if (estado.org && !todos.some(e => orgDe(e) === estado.org)) estado.org = '';
+    $('filtros').innerHTML = tipos.length > 1
       ? [['', 'Todos'], ...tipos.map(t => [t, t])].map(([v, r]) => `<button type="button" data-tipo="${esc(v)}" aria-pressed="false">${esc(r)}</button>`).join('')
       : '';
-    document.getElementById('filtros-rot').hidden = tipos.length <= 1;
+    $('filtros-rot').hidden = tipos.length <= 1;
     const contaMes = {};
-    eds.forEach(e => { const k = e.prazo ? e.prazo.slice(0, 7) : 'sem'; contaMes[k] = (contaMes[k] || 0) + 1; });
-    const chaves = Object.keys(contaMes).sort((a, b) => a === 'sem' ? 1 : b === 'sem' ? -1 : a.localeCompare(b));
-    if (mes && !chaves.includes(mes)) mes = '';
-    document.getElementById('meses').innerHTML = chaves.length > 1
-      ? [['', 'Todos os meses', eds.length], ...chaves.map(k => [k, rotMes(k), contaMes[k]])].map(([v, r, c]) => `<button type="button" data-mes="${esc(v)}" aria-pressed="false">${esc(r)} (${c})</button>`).join('')
+    todos.forEach(e => { const k = mesDe(e); contaMes[k] = (contaMes[k] || 0) + 1; });
+    const chaves = Object.keys(contaMes).sort(ordemMes);
+    if (estado.mes && !chaves.includes(estado.mes)) estado.mes = '';
+    $('meses').innerHTML = chaves.length > 1
+      ? [['', 'Todos os meses', todos.length], ...chaves.map(k => [k, rotMes(k), contaMes[k]])].map(([v, r, c]) => `<button type="button" data-mes="${esc(v)}" aria-pressed="false">${esc(r)} (${c})</button>`).join('')
       : '';
-    document.getElementById('meses-rot').hidden = chaves.length <= 1;
+    $('meses-rot').hidden = chaves.length <= 1;
+    desenharContadores();
+    desenharRadar();
+    desenharLead();
     desenharLista();
   };
 
-  document.getElementById('meses').addEventListener('click', ev => {
+  const irParaLista = () => $('abertos').scrollIntoView({behavior: suave(), block: 'start'});
+  // Abre um item vindo do radar: se os filtros o escondem, limpa os filtros antes.
+  const abrir = id => {
+    if (!todos.some(e => e.id === id)) return;
+    if (!filtrar().lista.some(e => e.id === id)) { Object.assign(estado, {tipo: '', mes: '', org: '', q: ''}); desenharLista(); }
+    const el = $(id);
+    if (!el) return;
+    el.scrollIntoView({behavior: suave(), block: 'center'});
+    el.classList.add('realce');
+    setTimeout(() => el.classList.remove('realce'), 2200);
+  };
+
+  $('meses').addEventListener('click', ev => {
     const b = ev.target.closest('button');
     if (!b) return;
-    mes = b.dataset.mes || '';
+    estado.mes = b.dataset.mes || '';
     desenharLista();
   });
-  document.getElementById('busca').addEventListener('input', ev => { busca = ev.target.value; desenharLista(); });
-  document.getElementById('ordem').addEventListener('change', ev => { ordem = ev.target.value; desenharLista(); });
-  document.getElementById('limpar').addEventListener('click', () => {
-    filtro = ''; mes = ''; busca = '';
-    document.getElementById('busca').value = '';
+  $('filtros').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    estado.tipo = b.dataset.tipo || '';
     desenharLista();
   });
-  document.getElementById('lista').addEventListener('click', ev => {
+  $('busca').addEventListener('input', ev => { estado.q = ev.target.value; desenharLista(); });
+  $('ordem').addEventListener('change', ev => { estado.ordem = ev.target.value; desenharLista(); });
+  $('limpar').addEventListener('click', () => { Object.assign(estado, {tipo: '', mes: '', org: '', q: ''}); desenharLista(); });
+  $('tira-org').addEventListener('click', () => { estado.org = ''; desenharLista(); });
+  $('panorama').addEventListener('click', ev => {
+    const b = ev.target.closest('button');
+    if (!b) return;
+    if ('tipo' in b.dataset) estado.tipo = estado.tipo === b.dataset.tipo ? '' : b.dataset.tipo;
+    if ('org' in b.dataset) estado.org = estado.org === b.dataset.org ? '' : b.dataset.org;
+    if ('mes' in b.dataset) estado.mes = estado.mes === b.dataset.mes ? '' : b.dataset.mes;
+    desenharLista();
+    irParaLista();
+  });
+  $('radar').addEventListener('click', ev => {
+    const a = ev.target.closest('a.ponto');
+    if (!a) return;
+    ev.preventDefault();
+    abrir(a.dataset.id);
+  });
+  // Arquivo .ics de qualquer cartão ou do destaque do topo.
+  document.addEventListener('click', ev => {
     const a = ev.target.closest('a[data-ics]');
     if (!a) return;
     ev.preventDefault();
@@ -417,13 +661,7 @@ article.urgente{box-shadow:inset 3px 0 0 var(--lime);padding-left:14px}
     document.body.appendChild(d); d.click(); d.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
-
-  document.getElementById('filtros').addEventListener('click', ev => {
-    const b = ev.target.closest('button');
-    if (!b) return;
-    filtro = b.dataset.tipo || '';
-    desenharLista();
-  });
+  lerUrl();
 
   // Reserva: os editais gravados nesta página, usados se a planilha não responder.
   let reserva = [];
